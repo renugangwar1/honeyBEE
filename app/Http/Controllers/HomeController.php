@@ -72,6 +72,11 @@ class HomeController extends Controller
     }
 
     // 🔹 Contact Page & Form
+    public function about()
+    {
+        return view('public.about');
+    }
+
     public function contact()
     {
         return view('public.contact');

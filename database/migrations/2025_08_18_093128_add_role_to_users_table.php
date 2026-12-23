@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('user')->after('password'); // 'admin' or 'user'
+            // The create_users_table migration already adds the role column on new installs.
+            if (!Schema::hasColumn('users', 'role')) {
+                $table->string('role')->default('user')->after('password'); // 'admin' or 'user'
+            }
             $table->boolean('is_active')->default(true)->after('role');
         });
     }
